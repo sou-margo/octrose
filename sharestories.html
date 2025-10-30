@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>&#127895شاركي قصتكِ </title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: "Cairo", sans-serif; background-color:#fdf2f8; padding:40px; max-width:600px; margin:auto; text-align: center; position: relative; overflow:hidden; }
+    h1 { color:#d63384; }
+
+    form.card { background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,.1); margin-bottom:20px; position:relative; z-index:10; }
+    input, textarea { width:100%; padding:10px; margin:8px 0; border:1px solid #ffc2d6; border-radius:5px; box-sizing:border-box; }
+    button { background:#d63384; color:#fff; padding:12px; border:none; border-radius:5px; cursor:pointer; width:100%; font-size:16px; }
+    button:hover { background:#b0256d; }
+
+    .back-link { display:block; margin-top:15px; color:#555; text-decoration:none; }
+
+    #success-box {
+      display: none;
+      background: #ffe6f1;
+      border: 1px solid #ffb6d1;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-weight: bold;
+      position: relative;
+      z-index: 10;
+    }
+
+    .float-icon {
+      position: fixed;
+      font-size: 24px;
+      opacity: 0.9;
+      color: #ff4d88;
+      animation: rise 4s linear forwards, sway 2s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); opacity:1; }
+      to { transform: translateY(-120vh); opacity:0; }
+    }
+
+    @keyframes sway {
+      from { transform: translateX(-10px); }
+      to { transform: translateX(10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>&#127895شاركي قصتكِ</h1>
+
+  <form class="card" id="main-story-form">
+    <input type="text" name="name" placeholder="اسمكِ" required>
+    <input type="email" name="email" placeholder="بريدكِ الإلكتروني" required>
+    <textarea name="story" placeholder="اكتبي قصتكِ هنا..." rows="6" required></textarea>
+    <button type="submit">إرسال</button>
+  </form>
+
+  <div id="success-box">
+   
+    &#127895قصتكِ ستمنح الأمل لكثير من النساء… شكرًا لأنكِ تحليتِ بالشجاعة وشاركتِها. أنتِ مُحاربة حقيقية، ولستِ امرأة عادية.
+  </div>
+
+  <a class="back-link" href="home.html">← العودة إلى الرئيسية</a>
+
+<script>
+  const form = document.getElementById('main-story-form');
+  const successBox = document.getElementById('success-box');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const response = await fetch("submit.php", {
+      method: "POST",
+      body: formData
+    });
+
+    if (response.ok) {
+      successBox.style.display = 'block';
+      spawnIcons();
+      form.reset();
+    } else {
+      alert("حدث خطأ، يرجى المحاولة مرة أخرى");
+    }
+  });
+
+  function spawnIcons() {
+    for (let i = 0; i < 60; i++) {
+      let icon = document.createElement('div');
+      icon.classList.add('float-icon');
+      icon.innerHTML = Math.random() > 0.5 ? '&#10084;' : '&#127895;'; // ❤ or 🎗️
+      icon.style.left = Math.random() * 100 + "vw";
+      icon.style.bottom = "-20px";
+      icon.style.fontSize = (20 + Math.random() * 20) + "px";
+      document.body.appendChild(icon);
+      setTimeout(() => icon.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>

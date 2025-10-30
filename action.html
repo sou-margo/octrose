@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإجراءات الوقائية</title>
+  <link rel="stylesheet" href="action.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul class="navbar">
+        <li><a href="home.html">الرئيسية</a></li>
+        <li><a href="action.html" class="active">الإجراءات</a></li>
+        <li><a href="advice.html">نصائح وإرشادات</a></li>
+        <li><a href="stories.php">القصص</a></li>
+        <li><a href="sharestories.html"> &#127895شاركي قصتكِ </a></li>
+
+        <li><img src="oct_rose_V2-removebg-preview.png" alt="logo" class="logo"></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <img src="fff-removebg-preview.png" alt="image" class="image">
+      <div class="hero-text">
+        <h1>الإجراءات الوقائية</h1>
+        <p class="text">
+          احمي نفسك باتباع هذه الخطوات البسيطة التي تساهم في
+          <br>الكشف المبكر والوقاية من سرطان الثدي
+        </p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <div class="page">
+      <div class="card">
+        <img src="GEDHERTUJRTYYJ-removebg-preview (1).png" alt="الفحص الذاتي">
+        <div class="content">
+          <h2>الفحص الذاتي</h2>
+          <p>قومي بالفحص الذاتي للثدي مرة كل شهر بعد انتهاء الدورة الشهرية لملاحظة أي تغيرات غير طبيعية.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="nnnnnnnnnnnnnnnnnnnnn-removebg-preview (2).png" alt="الفحوصات الطبية">
+        <div class="content">
+          <h2>الفحوصات الطبية</h2>
+          <p>احجزي فحص الماموغرام أو الفحص السريري مرة كل عام حسب توصية الطبيب، فالكشف المبكر يزيد من فرص الشفاء.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-apple-whole"></i>
+        <div class="content">
+          <h2>نمط حياة صحي</h2>
+          <p>اتبعي نظامًا غذائيًا متوازنًا، مارسي النشاط البدني بانتظام، واحرصي على النوم الكافي وتجنبي التدخين للحفاظ على صحتك.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <i class="fa-solid fa-smoking"></i>
+        <div class="content">
+          <h2>تجنب التدخين</h2>
+          <p>تجنبي التدخين، وقللي من تناول الكحول والدهون المشبعة، وحافظي على وزن صحي.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+   <footer class="footer" dir="rtl">
+  <div class="footer-container">
+
+    <!-- Contact Form -->
+     <div class="form-section">
+<div class="fouter">
+    <div class="words">
+    <div class="heading">
+    <h1> 
+      <span class="accent">معنا</span>
+      <span class="light">تواصلي</span>
+   
+    </h1>
+  </div>    <form id="footer-form" action="https://formspree.io/f/xjkajkrz" method="POST" dir="rtl">
+        <input type="text" name="name" placeholder="ادخلي اسمك" required>
+        <input type="email" name="email" placeholder="ادخلي بريدك الإلكتروني" required>
+        <textarea name="message" placeholder="اكتبي رسالتك" required></textarea>
+        <button type="submit">إرسال</button>
+      </form>
+
+      <p id="footer-success" style="display:none; color: hotpink; margin-top:10px;">
+        تم إرسال رسالتكِ بنجاح. شكرًا لكِ!&#10084;
+      </p>
+
+      <script>
+        const form = document.getElementById('footer-form');
+        const successMessage = document.getElementById('footer-success');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = new FormData(form);
+
+            const response = await fetch(form.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                successMessage.style.display = 'block';
+                form.reset();
+            } else {
+                alert('❌ Something went wrong, try again.');
+            }
+        });
+      </script>
+     </div>
+    <!-- Sitemap -->
+   
+
+    <!-- Logo -->
+    <div class="logo-section">
+      <img src="tzlogo.png" alt="Breast Cancer Logo">
+       
+
+  </div>
+</footer>
+<script src="action.js"></script>
+</body>
+</html>

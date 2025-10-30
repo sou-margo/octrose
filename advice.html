@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>advices page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="advice.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<header id="home">
+    <nav>
+        <ul class="navbar">
+            <li><a class="navitem navlink" href="home.html">الرئيسية</a></li>
+            <li><a class="navitem navlink" href="action.html">الإجراءات</a></li>
+            <li><a class="navitem navlink" href="advice.html">نصائح و إرشادات</a></li>
+            <li><a class="navitem navlink" href="stories.php">القصص</a></li>
+            <li><a class="navitem navlink" href="sharestories.html">&#127895شاركي قصتكِ </a></li>
+        </ul>
+    </nav>
+
+    <div class="header-content">
+        <img class="header-imgad" src="EEEEEE-removebg-preview.png" alt="header-imgad" width="300">
+        <h1 class="ad-h1">النصائح و الارشادات</h1>
+    </div>
+</header>
+
+<main id="advice">
+    <div class="advice-list">
+
+        <div class="advice-item left">
+            <div class="advice-icon"><i class="fas fa-dumbbell"></i></div>
+            <p>البقاء نشطًا بدنيًا</p>
+        </div>
+
+        <div class="advice-item left">
+            <div class="advice-icon"><i class="fas fa-apple-alt"></i></div>
+            <p>الحفاظ على وزن صحي</p>
+        </div>
+
+        <div class="advice-item right">
+            <div class="advice-icon"><i class="fas fa-baby"></i></div>
+            <p>الرضاعة الطبيعية</p>
+        </div>
+
+        <div class="advice-item left">
+            <div class="advice-icon"><i class="fas fa-ban"></i></div>
+            <p>تجنب الاستخدام المطول للهرمونات</p>
+        </div>
+
+        <!-- ✅ New Ones Added Below -->
+
+        <div class="advice-item left">
+            <div class="advice-icon"><i class="fas fa-hand-holding-heart"></i></div>
+            <p>إجراء فحص ذاتي منتظم للثدي</p>
+        </div>
+
+        <div class="advice-item right">
+            <div class="advice-icon"><i class="fas fa-stethoscope"></i></div>
+            <p>زيارة الطبيب للفحص المبكر</p>
+        </div>
+
+        <div class="advice-item left">
+            <div class="advice-icon"><i class="fas fa-water"></i></div>
+            <p>شرب كمية كافية من الماء</p>
+        </div>
+
+        <div class="advice-item right">
+            <div class="advice-icon"><i class="fas fa-moon"></i></div>
+            <p>الحصول على نوم كافٍ</p>
+        </div>
+
+        <div class="advice-item left">
+            <div class="advice-icon"><i class="fas fa-spa"></i></div>
+            <p>الابتعاد عن التوتر</p>
+        </div>
+
+        <div class="advice-item right">
+            <div class="advice-icon"><i class="fas fa-people-group"></i></div>
+            <p>بناء شبكة دعم اجتماعي</p>
+        </div>
+
+    </div>
+</main>
+
+
+<footer class="footer" dir="rtl">
+  <div class="footer-container">
+
+    <!-- Contact Form -->
+    <div class="form-section">
+      <h2><span class="accent">تواصلي</span> معنا</h2>
+
+      <form id="footer-form" action="https://formspree.io/f/xjkajkrz" method="POST" dir="rtl">
+        <input type="text" name="name" placeholder="ادخلي اسمك" required>
+        <input type="email" name="email" placeholder="ادخلي بريدك الإلكتروني" required>
+        <textarea name="message" placeholder="اكتبي رسالتك" required></textarea>
+        <button type="submit">إرسال</button>
+      </form>
+
+      <p id="footer-success" style="display:none; color: hotpink; margin-top:10px;">
+        تم إرسال رسالتكِ بنجاح. شكرًا لكِ!&#10084;
+      </p>
+
+      <script>
+        const form = document.getElementById('footer-form');
+        const successMessage = document.getElementById('footer-success');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = new FormData(form);
+
+            const response = await fetch(form.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                successMessage.style.display = 'block';
+                form.reset();
+            } else {
+                alert('❌ Something went wrong, try again.');
+            }
+        });
+      </script>
+    </div>
+
+    <!-- Sitemap -->
+    
+    <!-- Logo -->
+    <div class="logo-section">
+      <img src="tzlogo.png" alt="Breast Cancer Logo">
+    </div>
+
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

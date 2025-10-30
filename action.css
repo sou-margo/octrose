@@ -1,0 +1,299 @@
+/* ===== General Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #FFEBF6;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  background-color: #FFEBF6;
+}
+
+.navbar {
+  display: flex;
+  justify-content: flex-start; /* 👈 aligns everything to the right visually in RTL */
+  align-items: center;
+  list-style: none;
+  padding: 30px 80px 30px 10px;
+  gap: 30px;
+  direction: rtl; /* 👈 ensures order is correct for Arabic */
+}
+
+
+.navbar a {
+  text-decoration: none;
+  color: #818181;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: #D24B97;
+  font-weight: bold;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-right: 650px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  padding: 80px 100px;
+  background-color: #FFEBF6;
+  flex-direction: row-reverse; /* 💗 this flips image/text layout */
+}
+
+.image {
+  width: 380px;
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  top: 20px;
+}
+
+.hero-text {
+  max-width: 600px;
+  text-align: right;
+}
+
+.hero-text h1 {
+  color: #D24B97;
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.hero-text .text {
+  color: #818181;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+/* ===== MAIN PAGE ===== */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 0;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 25px 30px;
+  width: 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.card i {
+  font-size: 70px;
+  color: #C1288D;
+}
+
+.content h2 {
+  color: #C1288D;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.content p {
+  color: #444;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Zigzag card alignment */
+.card:nth-child(1),
+.card:nth-child(3) {
+  align-self: flex-end;
+  margin-left: 80px;
+}
+
+.card:nth-child(2),
+.card:nth-child(4) {
+  align-self: flex-start;
+  margin-right: 80px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .image {
+    width: 280px;
+    top: 0;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .card {
+    width: 85%;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .card:nth-child(n) {
+    align-self: center;
+    margin: 0;
+  }
+  
+}
+
+/* Footer */
+/* === General Footer Style === */
+.footer {
+  background-color: #fcbfd5; /* soft pink background */
+  padding: 60px 80px;
+  border-radius: 40px 40px 0 0;
+  font-family: 'Cairo', sans-serif;
+  color: #d24b97;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+/* === Form Section === */
+.form-section {
+  flex: 1;
+  min-width: 280px;
+}
+
+.form-section h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #d24b97;
+}
+
+.form-section .accent {
+  color: #d24b97;
+  font-weight: 700;
+}
+
+.form-section input,
+.form-section textarea {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  background-color: #ffe3ef;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+.form-section textarea {
+  height: 100px;
+  resize: none;
+}
+
+.form-section button {
+  background-color: #d24b97;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-section button:hover {
+  background-color: #b03f81;
+}
+
+/* === Sitemap Section === */
+.sitemap {
+  flex: 1;
+  min-width: 200px;
+}
+
+.sitemap h2 {
+  color: white;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.sitemap ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sitemap li {
+  margin-bottom: 10px;
+}
+
+.sitemap a {
+  text-decoration: none;
+  color: #d24b97;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.sitemap a:hover {
+  color: white;
+}
+
+/* === Logo Section === */
+.logo-section {
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+}
+
+.logo-section img {
+  width: 140px;
+  margin-top: 30px;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .form-section, .sitemap, .logo-section {
+    width: 100%;
+  }
+}
+
+
